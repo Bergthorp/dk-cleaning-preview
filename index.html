@@ -6,19 +6,18 @@
 <meta name="theme-color" content="#0e4f4a" />
 <meta name="robots" content="noindex, nofollow" />
 <title>Book a cleaning · Desert Key</title>
-<!-- PREVIEW ONLY. Sample data, no server, no payments.
-     Same look as the stay page (public/form/stay.html in guest-control-tower). -->
+<!-- PREVIEW ONLY. Sample data, no server, no payments. -->
 <style>
   :root {
     --teal: #0e4f4a; --teal-2: #13615b; --mint: #cdeee1; --mint-2: #e9f7f1;
     --bg: #f4f5f5; --surface: #fff; --text: #2b2f33; --soft: #6b7378; --border: #d7dbde;
-    --radius: 14px;
+    --radius: 16px;
     --font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html { -webkit-text-size-adjust: 100%; }
   body { font-family: var(--font); background: var(--bg); color: var(--text); line-height: 1.45;
-         -webkit-font-smoothing: antialiased; padding: 20px 16px calc(120px + env(safe-area-inset-bottom)); }
+         -webkit-font-smoothing: antialiased; padding: 20px 16px calc(110px + env(safe-area-inset-bottom)); }
   .wrap { max-width: 520px; margin: 0 auto; }
   [hidden] { display: none !important; }
   .top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 22px; }
@@ -27,47 +26,47 @@
   .demo { font-size: 11px; font-weight: 800; letter-spacing: .08em; background: #fff4d6; color: #7a5600; border-radius: 999px; padding: 4px 10px; }
   h1 { color: var(--teal); font-size: 24px; font-weight: 800; letter-spacing: -.4px; line-height: 1.2; }
   .now { margin-top: 6px; color: var(--soft); font-size: 15px; }
-  .now b { color: var(--text); font-weight: 600; }
   h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .6px; color: var(--soft); font-weight: 700; margin: 26px 2px 10px; }
-  h2 .opt { text-transform: none; letter-spacing: 0; font-weight: 500; }
 
-  .list { background: var(--surface); border-radius: var(--radius); box-shadow: 0 2px 12px rgba(20,35,70,.06); overflow: hidden; }
-  .row { display: flex; align-items: center; gap: 12px; width: 100%; background: none; border: 0; border-top: 1px solid #eef0f1;
-         padding: 16px; font: inherit; color: inherit; text-align: start; cursor: pointer; }
-  .row:first-child { border-top: 0; }
-  .row.sel { background: var(--mint-2); box-shadow: inset 3px 0 0 var(--teal); }
-  .row .rt { flex: 1; min-width: 0; }
-  .row .rt b { display: block; font-size: 17px; }
-  .row .rt small { display: block; color: var(--soft); font-size: 13px; margin-top: 1px; }
-  .row .pr { font-weight: 800; color: var(--teal); font-size: 16px; white-space: nowrap; }
-  .tick { flex: none; width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--border); }
-  .row.sel .tick { border-color: var(--teal); background: var(--teal) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E") center/14px no-repeat; }
-  .add .tick { border-radius: 6px; }
-  .add .row { padding: 13px 16px; }
-  .add .row .rt b { font-size: 15.5px; }
-  .add .row .pr { font-size: 15px; }
-  .ico { flex: none; width: 34px; height: 34px; border-radius: 10px; background: var(--mint-2); display: grid; place-items: center; font-size: 18px; }
+  .opts { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; margin-top: 22px; }
+  .opt { position: relative; display: flex; align-items: center; gap: 14px; width: 100%; background: var(--surface); border: 2px solid transparent;
+         border-radius: var(--radius); box-shadow: 0 2px 12px rgba(20,35,70,.06); padding: 18px 16px; font: inherit; color: inherit;
+         text-align: start; cursor: pointer; }
+  .opt.sel { border-color: var(--teal); background: var(--mint-2); }
+  .opt .ico { flex: none; width: 46px; height: 46px; border-radius: 12px; background: var(--mint-2); display: grid; place-items: center; font-size: 24px; }
+  .opt.sel .ico { background: #fff; }
+  .opt .rt { flex: 1; min-width: 0; }
+  .opt .rt b { display: flex; align-items: center; gap: 6px; font-size: 18px; }
+  .opt .rt small { display: block; color: var(--soft); font-size: 14px; margin-top: 2px; }
+  .opt .pr { font-weight: 800; color: var(--teal); font-size: 17px; white-space: nowrap; }
+  .opt .pr.free { background: var(--mint); border-radius: 999px; padding: 3px 11px; font-size: 14px; }
 
-  .cal { background: var(--surface); border-radius: var(--radius); box-shadow: 0 2px 12px rgba(20,35,70,.06); padding: 12px;
-         display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
-  .day { border: 0; background: #f2f4f4; border-radius: 10px; padding: 8px 0 7px; font: inherit; color: var(--text); cursor: pointer; text-align: center; }
+  .i { flex: none; width: 22px; height: 22px; border-radius: 50%; border: 1.5px solid var(--soft); color: var(--soft); background: none;
+       font: 700 13px/1 Georgia, serif; font-style: italic; display: grid; place-items: center; cursor: pointer; padding: 0; }
+  .i:hover, .i.on { border-color: var(--teal); color: #fff; background: var(--teal); }
+  .tip { margin-top: 10px; background: var(--surface); border-radius: 14px; box-shadow: 0 6px 24px rgba(20,35,70,.12); padding: 14px 16px; font-size: 14.5px; }
+  .tip p { font-weight: 700; color: var(--teal); margin-bottom: 6px; }
+  .tip p + ul + p { margin-top: 12px; }
+  .tip ul { list-style: none; display: grid; gap: 4px; }
+  .tip li { padding-left: 22px; position: relative; }
+  .tip li::before { content: '✓'; position: absolute; left: 2px; color: var(--teal-2); font-weight: 800; }
+  .tip ol { list-style: none; display: grid; gap: 4px; counter-reset: s; }
+  .tip ol li::before { counter-increment: s; content: counter(s); width: 16px; height: 16px; border-radius: 50%; background: var(--mint);
+                       color: var(--teal); font-size: 11px; display: grid; place-items: center; top: 3px; }
+  @media (hover: hover) { .hovertip { position: absolute; left: 0; right: 0; top: 100%; z-index: 5; } }
+
+  .days { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; }
+  .day { flex: none; min-width: 64px; border: 1.5px solid var(--border); background: var(--surface); border-radius: 12px; padding: 8px 10px;
+         font: inherit; color: var(--text); cursor: pointer; text-align: center; }
   .day small { display: block; font-size: 11px; color: var(--soft); text-transform: uppercase; letter-spacing: .3px; }
-  .day b { display: block; font-size: 17px; line-height: 1.2; }
-  .day i { display: block; font-style: normal; font-size: 10px; color: var(--soft); height: 12px; }
-  .day.sel { background: var(--teal); color: #fff; }
-  .day.sel small, .day.sel i { color: var(--mint); }
-  .day.out { background: none; color: #b4babd; cursor: default; }
-  .day.out small, .day.out i { color: #b4babd; }
-  .day.out b { font-weight: 500; }
-
+  .day b { display: block; font-size: 17px; line-height: 1.25; }
+  .day.sel { background: var(--teal); border-color: var(--teal); color: #fff; }
+  .day.sel small { color: var(--mint); }
   .times { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
   .slot { border: 1.5px solid var(--border); background: var(--surface); border-radius: 12px; padding: 12px 0; font: inherit;
           font-size: 15.5px; font-weight: 700; color: var(--text); cursor: pointer; }
   .slot.sel { background: var(--teal); border-color: var(--teal); color: #fff; }
-  .slot.full { color: #b4babd; border-color: #eceeef; background: none; cursor: default; font-weight: 500; }
-  .slot.full span { display: block; font-size: 11px; font-weight: 600; }
-  .slot.full b { text-decoration: line-through; font-weight: 500; }
-  .muted { color: var(--soft); font-size: 14px; margin: 2px 2px 0; }
+  .slot.full { color: #b4babd; border-color: #eceeef; background: none; cursor: default; font-weight: 500; text-decoration: line-through; }
 
   .bar { position: fixed; inset: auto 0 0 0; background: rgba(255,255,255,.96); backdrop-filter: blur(8px);
          border-top: 1px solid var(--border); padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); }
@@ -79,35 +78,25 @@
   .btn.ap svg { width: 46px; height: 20px; flex: none; }
 
   .sheet-bg { position: fixed; inset: 0; background: rgba(15,25,30,.45); z-index: 20; display: flex; align-items: flex-end; justify-content: center; }
-  .sheet { background: var(--surface); width: 100%; max-width: 520px; border-radius: 22px 22px 0 0; max-height: 92vh; overflow-y: auto;
-           padding: 20px 18px calc(20px + env(safe-area-inset-bottom)); }
+  .sheet { background: var(--surface); width: 100%; max-width: 520px; border-radius: 22px 22px 0 0; max-height: 90vh; overflow-y: auto;
+           padding: 18px 18px calc(18px + env(safe-area-inset-bottom)); }
   .grab { width: 40px; height: 5px; border-radius: 3px; background: var(--border); margin: 0 auto 14px; }
   .sheet h3 { font-size: 19px; color: var(--teal); }
-  .line { display: flex; justify-content: space-between; gap: 12px; padding: 11px 0; border-bottom: 1px solid #eef0f1; font-size: 15px; }
-  .line.tot { border: 0; font-weight: 800; font-size: 18px; }
-  .sub { font-size: 13px; color: var(--soft); margin-top: 2px; }
-  .close { background: none; border: 0; color: var(--soft); font: inherit; font-size: 14px; margin-top: 10px; width: 100%; padding: 10px; cursor: pointer; }
-
-  .card { background: var(--surface); border-radius: 18px; padding: 26px 22px; box-shadow: 0 6px 30px rgba(20,35,70,.07); text-align: center; }
-  .card .big { font-size: 40px; }
-  .card h1 { margin-top: 8px; }
-  .card .when { margin-top: 10px; font-size: 17px; font-weight: 700; }
-  .card .what { margin-top: 4px; color: var(--soft); font-size: 14.5px; }
-  .seg { display: grid; grid-template-columns: 1fr 1fr; background: #e6eaea; border-radius: 12px; padding: 4px; margin-top: 18px; }
-  .seg button { border: 0; background: none; font: inherit; font-weight: 700; font-size: 15px; color: var(--soft); padding: 10px; border-radius: 9px; cursor: pointer; }
-  .seg button.on { background: var(--surface); color: var(--teal); box-shadow: 0 1px 4px rgba(20,35,70,.12); }
-  .step { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-top: 1px solid #eef0f1; }
-  .step:first-child { border-top: 0; }
-  .step .rt { flex: 1; min-width: 0; }
-  .step .rt b { display: block; font-size: 15.5px; }
-  .step .rt small { color: var(--soft); font-size: 12.5px; }
+  .note { margin-top: 6px; background: var(--mint-2); color: var(--teal); border-radius: 10px; padding: 9px 12px; font-size: 14px; font-weight: 600; }
+  .item { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid #eef0f1; }
+  .item .rt { flex: 1; font-size: 15.5px; font-weight: 600; }
   .ctr { display: flex; align-items: center; gap: 10px; }
   .ctr button { width: 34px; height: 34px; border-radius: 50%; border: 1.5px solid var(--border); background: var(--surface); font: inherit; font-size: 19px; line-height: 1; color: var(--teal); cursor: pointer; }
   .ctr button:disabled { color: #c9cdd0; border-color: #eceeef; cursor: default; }
   .ctr span { min-width: 16px; text-align: center; font-weight: 800; font-size: 16px; }
   .ctr span.z { color: #b4babd; font-weight: 600; }
-  .free { color: var(--teal-2); font-weight: 700; }
-  .link { background: none; border: 0; color: var(--teal); font: inherit; font-weight: 700; font-size: 14.5px; margin-top: 16px; cursor: pointer; padding: 8px; }
+  .picked { margin-top: 8px; font-size: 14px; color: var(--soft); padding: 0 4px; }
+  .picked button { background: none; border: 0; color: var(--teal); font: inherit; font-weight: 700; cursor: pointer; margin-left: 4px; }
+  .card { background: var(--surface); border-radius: 18px; padding: 26px 22px; box-shadow: 0 6px 30px rgba(20,35,70,.07); text-align: center; }
+  .card .big { font-size: 40px; }
+  .card h1 { margin-top: 8px; }
+  .card .when { margin-top: 10px; font-size: 17px; font-weight: 700; }
+  .link { background: none; border: 0; color: var(--teal); font: inherit; font-weight: 700; font-size: 14.5px; margin-top: 14px; cursor: pointer; padding: 8px; }
 </style>
 </head>
 <body>
@@ -118,64 +107,72 @@
   </div>
 
   <main id="offer">
-    <h1>Book a cleaning, Sarah</h1>
-    <p class="now">Gate Tower 2 · 1 bedroom · Check-out <b>Sat 20 Dec</b></p>
-    <div class="seg" role="tablist">
-      <button type="button" class="on" data-tab="clean">Cleaning</button>
-      <button type="button" data-tab="top">Free top-up</button>
+    <h1>Need a hand, Sarah?</h1>
+    <p class="now" id="stayLine"></p>
+
+    <div class="opts" role="radiogroup">
+      <button type="button" class="opt" role="radio" data-k="free">
+        <span class="ico">🧺</span>
+        <span class="rt"><b>Top-up</b><small>Fresh towels, toiletries and trash removal</small></span>
+        <span class="pr free">Free</span>
+      </button>
+      <p class="picked" id="picked" hidden></p>
+
+      <div style="position:relative">
+        <button type="button" class="opt" role="radio" data-k="clean">
+          <span class="ico">✨</span>
+          <span class="rt"><b>Cleaning <span class="i" id="iBtn" role="button" aria-label="What's included" tabindex="0">i</span></b>
+            <small>Whole flat, fresh sheets and towels</small></span>
+          <span class="pr" id="price"></span>
+        </button>
+        <div class="tip hovertip" id="tip" hidden>
+          <p>What's included</p>
+          <ul>
+            <li>Floors vacuumed and mopped</li>
+            <li>Kitchen and bathrooms cleaned</li>
+            <li>Fresh sheets and towels</li>
+            <li>Trash taken out, toiletries topped up</li>
+          </ul>
+          <p>What happens</p>
+          <ol>
+            <li>Pick a day and time, then pay</li>
+            <li>We message you when the cleaner is on the way</li>
+            <li>Takes about 2 hours. You can stay in or go out</li>
+          </ol>
+        </div>
+      </div>
     </div>
 
-    <section id="tabTop" hidden>
-      <h2>What do you need?</h2>
-      <div class="list" id="items"></div>
-      <h2>When</h2>
-      <div class="times" id="tdays"></div>
-      <div class="times" id="ttimes" style="margin-top:8px"></div>
-      <p class="muted" style="margin-top:12px">One free top-up every 3 days.</p>
-    </section>
-
-    <section id="tabClean">
-
-    <h2>Cleaning</h2>
-    <div class="list" id="kinds" role="radiogroup"></div>
-
-    <h2>Day</h2>
-    <div class="cal" id="cal" role="radiogroup"></div>
-
-    <h2>Time</h2>
-    <div class="times" id="times" role="radiogroup"></div>
-    <p class="muted" id="timesHint">Choose a day first</p>
-
-    <h2>Add to your cleaning <span class="opt">· optional</span></h2>
-    <div class="list add" id="adds"></div>
+    <section id="when" hidden>
+      <h2>Day</h2>
+      <div class="days" id="days" role="radiogroup"></div>
+      <h2>Time</h2>
+      <div class="times" id="times" role="radiogroup"></div>
     </section>
   </main>
 
+  <div class="sheet-bg" id="sheetBg" hidden>
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sTitle">
+      <div class="grab"></div>
+      <h3 id="sTitle">Your free top-up</h3>
+      <p class="note">We offer a free top-up every 3 days.</p>
+      <div id="items"></div>
+      <button class="btn" id="sDone" type="button" style="margin-top:16px" disabled>Choose what you need</button>
+    </div>
+  </div>
+
   <main id="done" hidden>
     <div class="card">
-      <div class="big" id="doneIcon">✨</div>
-      <h1 id="doneTitle">Cleaning booked!</h1>
+      <div class="big" id="dIcon"></div>
+      <h1 id="dTitle"></h1>
       <p class="when" id="dWhen"></p>
-      <p class="what" id="dWhat"></p>
-      <p class="what" id="dNext" hidden style="margin-top:12px">Next free top-up from Fri 19 Dec</p>
       <button class="link" id="dChange" type="button">Change time</button>
     </div>
   </main>
 </div>
 
 <div class="bar" id="bar">
-  <div class="in"><button class="btn" id="barBtn" type="button" disabled>Choose a cleaning</button></div>
-</div>
-
-<div class="sheet-bg" id="sheetBg" hidden>
-  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sTitle">
-    <div class="grab"></div>
-    <h3 id="sTitle">Confirm and pay</h3>
-    <div id="sLines"></div>
-    <p class="sub">Charged once. Change the time up to 3 hours before.</p>
-    <button class="btn ap" id="sPay" type="button" style="margin-top:16px"></button>
-    <button class="close" id="sClose" type="button">Not now</button>
-  </div>
+  <div class="in"><button class="btn" id="barBtn" type="button" disabled>Choose an option</button></div>
 </div>
 
 <script>
@@ -183,137 +180,105 @@
 const $ = (s) => document.querySelector(s);
 const AP = '<svg viewBox="0 0 46 20" aria-label="Apple Pay" role="img"><path fill="#fff" d="M8.4 3.2c.5-.6.9-1.5.8-2.4-.8 0-1.7.5-2.3 1.1-.5.6-.9 1.5-.8 2.3.9.1 1.7-.4 2.3-1zm.8 1.3c-1.3-.1-2.3.7-2.9.7-.6 0-1.5-.7-2.5-.7C2.5 4.5 1.3 5.3.7 6.5c-1.4 2.4-.4 5.9 1 7.8.6.9 1.4 2 2.4 1.9.9 0 1.3-.6 2.4-.6s1.4.6 2.4.6c1 0 1.7-.9 2.3-1.8.7-1 1-2 1-2.1 0 0-2-.8-2-3.1 0-1.9 1.6-2.8 1.6-2.9-.9-1.3-2.3-1.5-2.8-1.5z"/><text x="14.5" y="14.6" fill="#fff" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" font-size="14" font-weight="600">Pay</text></svg>';
 
-/* ---- sample data (a real page gets all of this from the server) ---- */
-const KINDS = [
-  { id: 'full', name: 'Full clean', info: 'Whole flat cleaned · fresh sheets and towels', price: 100 },
-  { id: 'fresh', name: 'Quick refresh', info: 'Fresh towels · bins, kitchen and bathroom wiped', price: 50 },
-];
-// Stay: Sat 13 Dec → Sat 20 Dec. Today Tue 16 Dec. Bookable: day after tomorrow? -> tomorrow to the day before check-out.
-const DAYS = [
-  { d: 'Sun', n: 14, ok: false }, { d: 'Mon', n: 15, ok: false }, { d: 'Tue', n: 16, ok: false, tag: 'Today' },
-  { d: 'Wed', n: 17, ok: true }, { d: 'Thu', n: 18, ok: true }, { d: 'Fri', n: 19, ok: true }, { d: 'Sat', n: 20, ok: false, tag: 'Leave' },
-];
-const SLOTS = ['1 PM', '2 PM', '3 PM', '4 PM', '5 PM', '6 PM'];
-const FULL = { 17: ['1 PM', '2 PM'], 18: ['3 PM'], 19: ['1 PM', '2 PM', '3 PM', '4 PM'] };
-const ADDS = [
-  { id: 'laundry', ico: '🧺', name: 'Wash and fold', info: 'One bag of your clothes, back the next day', price: 75 },
-  { id: 'coffee', ico: '☕', name: 'Coffee and water refill', info: '10 coffee pods and 6 bottles of water', price: 40 },
-];
-
+/* ---- sample data: stay until Sat 20 Dec, today Tue 16 Dec, Abu Dhabi windows ---- */
+// The stay comes from the booking link. Price follows the flat size (studio/1BR 100, 2BR 150, 3BR 200, 4BR+ 250).
+// Preview: add ?br=1 / 2 / 3 / 4 to the link to see other flat sizes.
+const STAY = { name: 'Sarah', building: 'Gate Tower 2', bedrooms: +(new URLSearchParams(location.search).get('br') || 2), until: 'Sat 20 Dec' };
+const PRICE = [100, 100, 150, 200, 250][Math.min(Math.max(STAY.bedrooms, 0), 4)];
 const ITEMS = [
   { id: 'bath', name: 'Bath towels', max: 4 }, { id: 'hand', name: 'Hand towels', max: 4 },
-  { id: 'tp', name: 'Toilet paper', info: 'rolls', max: 4 }, { id: 'shower', name: 'Shampoo and shower gel', info: 'set', max: 2 },
-  { id: 'coffee', name: 'Coffee pods', info: 'pack of 10', max: 1 }, { id: 'water', name: 'Water bottles', info: 'pack of 6', max: 1 },
-  { id: 'bags', name: 'Bin bags', info: 'pack', max: 1 }, { id: 'dish', name: 'Dish soap and sponge', max: 1 },
+  { id: 'tp', name: 'Toilet paper rolls', max: 4 }, { id: 'shower', name: 'Shampoo and shower gel', max: 2 },
+  { id: 'water', name: 'Water bottles', max: 6 }, { id: 'trash', name: 'Take out the trash', max: 1 },
 ];
-const TDAYS = [{ n: 16, t: 'Today' }, { n: 17, t: 'Wed 17' }, { n: 18, t: 'Thu 18' }];
-const TSLOTS = ['1 PM', '3 PM', '5 PM', '7 PM'];
-const TFULL = { 16: ['1 PM', '3 PM'] };
-const tp = { tab: 'clean', q: {}, day: null, time: null };
-const tpCount = () => Object.values(tp.q).reduce((s, n) => s + n, 0);
-const st = { kind: null, day: null, time: null, adds: new Set() };
-const aed = (n) => 'AED ' + n;
-const total = () => (st.kind ? KINDS.find(k => k.id === st.kind).price : 0) + ADDS.filter(a => st.adds.has(a.id)).reduce((s, a) => s + a.price, 0);
-const dayName = () => { const x = DAYS.find(d => d.n === st.day); return x ? `${x.d} ${x.n} Dec` : ''; };
+const q = {};
+const qCount = () => Object.values(q).reduce((s, n) => s + n, 0);
+const DAYS = {
+  free:  [['Today', 16, 'Tue'], ['Wed', 17], ['Thu', 18], ['Fri', 19]],
+  clean: [['Wed', 17], ['Thu', 18], ['Fri', 19]],
+};
+const SLOTS = ['8 AM', '9 AM', '3 PM', '4 PM', '5 PM'];
+const FULL = { 16: ['8 AM', '9 AM', '3 PM'], 17: ['9 AM'], 19: ['3 PM', '4 PM'] };
+const st = { k: null, day: null, time: null };
+const dayLabel = () => { const d = DAYS[st.k].find(x => x[1] === st.day); return d[0] === 'Today' ? 'Today' : `${d[0]} ${d[1]} Dec`; };
 
-function draw() {
-  $('#kinds').innerHTML = KINDS.map(k => `
-    <button type="button" class="row${st.kind === k.id ? ' sel' : ''}" role="radio" aria-checked="${st.kind === k.id}" data-k="${k.id}">
-      <span class="tick"></span><span class="rt"><b>${k.name}</b><small>${k.info}</small></span><span class="pr">${aed(k.price)}</span>
-    </button>`).join('');
+$('#stayLine').textContent = `${STAY.building} · ${STAY.bedrooms ? STAY.bedrooms + ' bedroom' + (STAY.bedrooms > 1 ? 's' : '') : 'Studio'} · until ${STAY.until}`;
+$('#price').textContent = 'AED ' + PRICE;
+$('h1').textContent = `Need a hand, ${STAY.name}?`;
 
-  $('#cal').innerHTML = DAYS.map(x => `
-    <button type="button" class="day${x.ok ? '' : ' out'}${st.day === x.n ? ' sel' : ''}" ${x.ok ? `data-d="${x.n}"` : 'disabled'}>
-      <small>${x.d}</small><b>${x.n}</b><i>${x.tag || ''}</i>
-    </button>`).join('');
-
-  const full = FULL[st.day] || [];
-  $('#times').innerHTML = st.day ? SLOTS.map(t => full.includes(t)
-      ? `<button type="button" class="slot full" disabled><b>${t}</b><span>Full</span></button>`
-      : `<button type="button" class="slot${st.time === t ? ' sel' : ''}" data-t="${t}">${t}</button>`).join('') : '';
-  $('#timesHint').hidden = !!st.day;
-
-  $('#adds').innerHTML = ADDS.map(a => `
-    <button type="button" class="row${st.adds.has(a.id) ? ' sel' : ''}" role="checkbox" aria-checked="${st.adds.has(a.id)}" data-a="${a.id}">
-      <span class="ico">${a.ico}</span><span class="rt"><b>${a.name}</b><small>${a.info}</small></span>
-      <span class="pr">+${a.price}</span><span class="tick"></span>
-    </button>`).join('');
-
-  document.querySelectorAll('[data-tab]').forEach(x => x.classList.toggle('on', x.dataset.tab === tp.tab));
-  $('#tabTop').hidden = tp.tab !== 'top'; $('#tabClean').hidden = tp.tab !== 'clean';
-  $('#items').innerHTML = ITEMS.map(i => { const n = tp.q[i.id] || 0; return `
-    <div class="step"><span class="rt"><b>${i.name}</b>${i.info ? `<small>${i.info}</small>` : ''}</span>
+function drawItems() {
+  $('#items').innerHTML = ITEMS.map(i => { const n = q[i.id] || 0; return `
+    <div class="item"><span class="rt">${i.name}</span>
       <span class="ctr"><button type="button" data-m="${i.id}" ${n ? '' : 'disabled'} aria-label="Less">−</button>
       <span class="${n ? '' : 'z'}">${n}</span>
       <button type="button" data-p="${i.id}" ${n >= i.max ? 'disabled' : ''} aria-label="More">+</button></span></div>`; }).join('');
-  $('#tdays').innerHTML = TDAYS.map(d => `<button type="button" class="slot${tp.day === d.n ? ' sel' : ''}" data-td="${d.n}">${d.t}</button>`).join('');
-  const tf = TFULL[tp.day] || [];
-  $('#ttimes').innerHTML = tp.day ? TSLOTS.map(t => tf.includes(t)
-      ? `<button type="button" class="slot full" disabled><b>${t}</b><span>Full</span></button>`
-      : `<button type="button" class="slot${tp.time === t ? ' sel' : ''}" data-tt="${t}">${t}</button>`).join('') : '';
+  const n = qCount();
+  $('#sDone').disabled = !n;
+  $('#sDone').textContent = n ? 'Done' : 'Choose what you need';
+}
+const pickedText = () => ITEMS.filter(i => q[i.id]).map(i => i.max === 1 ? i.name.toLowerCase() : `${q[i.id]} ${i.name.toLowerCase()}`).join(', ');
+const openSheet = () => { drawItems(); $('#sheetBg').hidden = false; };
 
-  const b = $('#barBtn');
-  if (tp.tab === 'top') {
-    const n = tpCount();
-    b.disabled = !(n && tp.day && tp.time); b.className = 'btn';
-    b.textContent = !n ? 'Choose what you need' : !tp.day ? 'Choose a day' : !tp.time ? 'Choose a time' : `Request top-up · Free`;
-    return;
+function draw() {
+  const pk = $('#picked'); pk.hidden = !(st.k === 'free' && qCount());
+  if (!pk.hidden) pk.innerHTML = pickedText() + '<button type="button" id="editItems">Change</button>';
+  document.querySelectorAll('.opt').forEach(o => { const on = o.dataset.k === st.k; o.classList.toggle('sel', on); o.setAttribute('aria-checked', on); });
+  $('#when').hidden = !st.k;
+  if (st.k) {
+    $('#days').innerHTML = DAYS[st.k].map(([a, n]) => `
+      <button type="button" class="day${st.day === n ? ' sel' : ''}" data-d="${n}"><small>${a}</small><b>${n}</b></button>`).join('');
+    const full = st.day ? FULL[st.day] || [] : [];
+    $('#times').innerHTML = SLOTS.map(t => full.includes(t)
+      ? `<button type="button" class="slot full" disabled>${t}</button>`
+      : `<button type="button" class="slot${st.time === t ? ' sel' : ''}" data-t="${t}" ${st.day ? '' : 'disabled'}>${t}</button>`).join('');
   }
-  const ready = st.kind && st.day && st.time;
+  const b = $('#barBtn');
+  const ready = st.k && st.day && st.time;
   b.disabled = !ready;
-  b.className = 'btn';
-  b.textContent = !st.kind ? 'Choose a cleaning' : !st.day ? 'Choose a day' : !st.time ? 'Choose a time' : `Book · ${aed(total())}`;
+  b.className = 'btn' + (ready && st.k === 'clean' ? ' ap' : '');
+  if (!st.k) b.textContent = 'Choose an option';
+  else if (!st.day) b.textContent = 'Choose a day';
+  else if (!st.time) b.textContent = 'Choose a time';
+  else if (st.k === 'free') b.textContent = 'Book free top-up';
+  else b.innerHTML = `Pay AED ${PRICE} with ${AP}`;
+}
+
+const tip = $('#tip'), iBtn = $('#iBtn');
+const showTip = (on) => { tip.hidden = !on; iBtn.classList.toggle('on', on); };
+if (matchMedia('(hover: hover)').matches) {
+  iBtn.addEventListener('mouseenter', () => showTip(true));
+  iBtn.addEventListener('mouseleave', () => showTip(false));
 }
 
 document.addEventListener('click', (e) => {
-  const k = e.target.closest('[data-k]'), d = e.target.closest('[data-d]'), t = e.target.closest('[data-t]'), a = e.target.closest('[data-a]');
-  if (k) st.kind = k.dataset.k;
+  if (e.target.closest('#iBtn')) { showTip(true); return; }
+  if (!e.target.closest('#tip')) showTip(false);
+  if (e.target.closest('#editItems')) { openSheet(); return; }
+  const pl = e.target.closest('[data-p]'), mi = e.target.closest('[data-m]');
+  if (pl) { q[pl.dataset.p] = (q[pl.dataset.p] || 0) + 1; drawItems(); return; }
+  if (mi) { q[mi.dataset.m] = Math.max(0, (q[mi.dataset.m] || 0) - 1); drawItems(); return; }
+  const k = e.target.closest('[data-k]'), d = e.target.closest('[data-d]'), t = e.target.closest('[data-t]');
+  if (k) { if (st.k !== k.dataset.k) { st.k = k.dataset.k; st.day = null; st.time = null; } }
   else if (d) { st.day = +d.dataset.d; if ((FULL[st.day] || []).includes(st.time)) st.time = null; }
   else if (t) st.time = t.dataset.t;
-  else if (e.target.closest('[data-tab]')) tp.tab = e.target.closest('[data-tab]').dataset.tab;
-  else if (e.target.closest('[data-p]')) { const id = e.target.closest('[data-p]').dataset.p; tp.q[id] = (tp.q[id] || 0) + 1; }
-  else if (e.target.closest('[data-m]')) { const id = e.target.closest('[data-m]').dataset.m; tp.q[id] = Math.max(0, (tp.q[id] || 0) - 1); }
-  else if (e.target.closest('[data-td]')) { tp.day = +e.target.closest('[data-td]').dataset.td; if ((TFULL[tp.day] || []).includes(tp.time)) tp.time = null; }
-  else if (e.target.closest('[data-tt]')) tp.time = e.target.closest('[data-tt]').dataset.tt;
-  else if (a) st.adds.has(a.dataset.a) ? st.adds.delete(a.dataset.a) : st.adds.add(a.dataset.a);
   else return;
   draw();
+  if (k && st.k === 'free' && !qCount()) { openSheet(); return; }
+  if (k) $('#when').scrollIntoView({ behavior: 'smooth', block: 'start' });
 });
 
 $('#barBtn').onclick = () => {
-  if (tp.tab === 'top') {
-    const d = TDAYS.find(x => x.n === tp.day).t;
-    $('#doneIcon').textContent = '🧺'; $('#doneTitle').textContent = 'Top-up on its way!';
-    $('#dWhen').textContent = `${d}, ${tp.time}`;
-    $('#dWhat').textContent = ITEMS.filter(i => tp.q[i.id]).map(i => `${tp.q[i.id]} × ${i.name.toLowerCase()}`).join(' · ');
-    $('#dNext').hidden = false;
-    $('#offer').hidden = true; $('#bar').hidden = true; $('#done').hidden = false; scrollTo(0, 0);
-    return;
-  }
-  const k = KINDS.find(x => x.id === st.kind);
-  const lines = [[`${k.name} · ${dayName()}, ${st.time}`, aed(k.price)]]
-    .concat(ADDS.filter(a => st.adds.has(a.id)).map(a => [a.name, aed(a.price)]));
-  $('#sLines').innerHTML = lines.map(([l, r]) => `<div class="line"><span>${l}</span><span>${r}</span></div>`).join('')
-    + `<div class="line tot"><span>Total</span><span>${aed(total())}</span></div>`;
-  $('#sPay').innerHTML = 'Book with ' + AP;
-  $('#sheetBg').hidden = false;
+  const free = st.k === 'free';
+  $('#dIcon').textContent = free ? '🧺' : '✨';
+  $('#dTitle').textContent = free ? 'Top-up booked!' : 'Cleaning booked!';
+  $('#dWhen').textContent = `${dayLabel()}, ${st.time}` + (free ? ' · ' + pickedText() : '');
+  $('#offer').hidden = true; $('#bar').hidden = true; $('#done').hidden = false; scrollTo(0, 0);
 };
-$('#sClose').onclick = () => { $('#sheetBg').hidden = true; };
-$('#sheetBg').onclick = (e) => { if (e.target.id === 'sheetBg') $('#sheetBg').hidden = true; };
-$('#sPay').onclick = () => {
-  $('#sheetBg').hidden = true;
-  $('#doneIcon').textContent = '✨'; $('#doneTitle').textContent = 'Cleaning booked!'; $('#dNext').hidden = true;
-  const k = KINDS.find(x => x.id === st.kind);
-  $('#dWhen').textContent = `${dayName()}, ${st.time}`;
-  $('#dWhat').textContent = [k.name].concat(ADDS.filter(a => st.adds.has(a.id)).map(a => a.name)).join(' · ');
-  $('#offer').hidden = true; $('#bar').hidden = true; $('#done').hidden = false;
-  scrollTo(0, 0);
-};
+$('#sDone').onclick = () => { $('#sheetBg').hidden = true; draw(); $('#when').scrollIntoView({ behavior: 'smooth', block: 'start' }); };
+$('#sheetBg').onclick = (e) => { if (e.target.id === 'sheetBg') { $('#sheetBg').hidden = true; if (!qCount()) st.k = null; draw(); } };
 $('#dChange').onclick = () => {
-  st.time = null; tp.time = null;
+  st.time = null;
   $('#done').hidden = true; $('#offer').hidden = false; $('#bar').hidden = false;
-  draw();
-  (tp.tab === 'top' ? $('#ttimes') : $('#times')).scrollIntoView({ block: 'center' });
+  draw(); $('#times').scrollIntoView({ block: 'center' });
 };
 draw();
 </script>
