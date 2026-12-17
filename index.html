@@ -68,6 +68,14 @@
   .slot.sel { background: var(--teal); border-color: var(--teal); color: #fff; }
   .slot.full { color: #b4babd; border-color: #eceeef; background: none; cursor: default; font-weight: 500; text-decoration: line-through; }
 
+  #when { scroll-margin-bottom: 110px; }
+  .yn { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .yn.ask .slot { border-color: var(--teal); }
+  .sw { flex: none; width: 50px; height: 30px; border-radius: 999px; border: 0; background: var(--border); position: relative; cursor: pointer; }
+  .sw::after { content: ''; position: absolute; top: 3px; left: 3px; width: 24px; height: 24px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.25); transition: left .15s; }
+  .sw.on { background: var(--teal); }
+  .sw.on::after { left: 23px; }
+  .opt .rt small.plus { color: var(--teal-2); font-weight: 600; }
   .bar { position: fixed; inset: auto 0 0 0; background: rgba(255,255,255,.96); backdrop-filter: blur(8px);
          border-top: 1px solid var(--border); padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); }
   .bar .in { max-width: 520px; margin: 0 auto; }
@@ -122,7 +130,8 @@
         <button type="button" class="opt" role="radio" data-k="clean">
           <span class="ico">✨</span>
           <span class="rt"><b>Cleaning <span class="i" id="iBtn" role="button" aria-label="What's included" tabindex="0">i</span></b>
-            <small>Whole flat, fresh sheets and towels</small></span>
+            <small>Whole flat, fresh sheets and towels</small>
+            <small class="plus">Includes everything in the free top-up</small></span>
           <span class="pr" id="price"></span>
         </button>
         <div class="tip hovertip" id="tip" hidden>
@@ -148,6 +157,11 @@
       <div class="days" id="days" role="radiogroup"></div>
       <h2>Time</h2>
       <div class="times" id="times" role="radiogroup"></div>
+      <h2>May we come in if you're out?</h2>
+      <div class="yn" id="yn" role="radiogroup">
+        <button type="button" class="slot" role="radio" data-in="yes">Yes, come in</button>
+        <button type="button" class="slot" role="radio" data-in="no">No, I'll be there</button>
+      </div>
     </section>
   </main>
 
@@ -156,6 +170,7 @@
       <div class="grab"></div>
       <h3 id="sTitle">Your free top-up</h3>
       <p class="note">We offer a free top-up every 3 days.</p>
+      <p class="now" id="setFor"></p>
       <div id="items"></div>
       <button class="btn" id="sDone" type="button" style="margin-top:16px" disabled>Choose what you need</button>
     </div>
@@ -166,6 +181,7 @@
       <div class="big" id="dIcon"></div>
       <h1 id="dTitle"></h1>
       <p class="when" id="dWhen"></p>
+      <p class="now" id="dWhat"></p>
       <button class="link" id="dChange" type="button">Change time</button>
     </div>
   </main>
@@ -183,39 +199,54 @@ const AP = '<svg viewBox="0 0 46 20" aria-label="Apple Pay" role="img"><path fil
 /* ---- sample data: stay until Sat 20 Dec, today Tue 16 Dec, Abu Dhabi windows ---- */
 // The stay comes from the booking link. Price follows the flat size (studio/1BR 100, 2BR 150, 3BR 200, 4BR+ 250).
 // Preview: add ?br=1 / 2 / 3 / 4 to the link to see other flat sizes.
-const STAY = { name: 'Sarah', building: 'Gate Tower 2', bedrooms: +(new URLSearchParams(location.search).get('br') || 2), until: 'Sat 20 Dec' };
+// ?guests=6 changes the number of guests, ?now=15 changes the time of day (sample clock is 10 AM).
+const P = new URLSearchParams(location.search);
+const BR = +(P.get('br') || 2);
+const STAY = { name: 'Sarah', building: 'Gate Tower 2', bedrooms: BR, guests: +(P.get('guests') || Math.max(2, BR * 2)), until: 'Sat 20 Dec' };
 const PRICE = [100, 100, 150, 200, 250][Math.min(Math.max(STAY.bedrooms, 0), 4)];
+const G = STAY.guests, R = Math.max(1, STAY.bedrooms);
+// n = the normal set for this many guests, already filled in
 const ITEMS = [
-  { id: 'bath', name: 'Bath towels', max: 4 }, { id: 'hand', name: 'Hand towels', max: 4 },
-  { id: 'tp', name: 'Toilet paper rolls', max: 4 }, { id: 'shower', name: 'Shampoo and shower gel', max: 2 },
-  { id: 'water', name: 'Water bottles', max: 6 }, { id: 'trash', name: 'Take out the trash', max: 1 },
+  { id: 'bath', name: 'Bath towels', n: G, max: G * 2 }, { id: 'hand', name: 'Hand towels', n: G, max: G * 2 },
+  { id: 'tp', name: 'Toilet paper rolls', n: R * 2, max: R * 4 }, { id: 'shower', name: 'Shampoo and shower gel', n: R, max: R * 2 },
+  { id: 'water', name: 'Water bottles', n: G, max: G * 2 }, { id: 'trash', name: 'Take out the trash', n: 1, max: 1, sw: true },
 ];
 const q = {};
+const fill = () => ITEMS.forEach(i => { q[i.id] = i.n; });
+fill();
 const qCount = () => Object.values(q).reduce((s, n) => s + n, 0);
-const DAYS = {
-  free:  [['Today', 16, 'Tue'], ['Wed', 17], ['Thu', 18], ['Fri', 19]],
-  clean: [['Wed', 17], ['Thu', 18], ['Fri', 19]],
-};
-const SLOTS = ['8 AM', '9 AM', '3 PM', '4 PM', '5 PM'];
-const FULL = { 16: ['8 AM', '9 AM', '3 PM'], 17: ['9 AM'], 19: ['3 PM', '4 PM'] };
-const st = { k: null, day: null, time: null };
-const dayLabel = () => { const d = DAYS[st.k].find(x => x[1] === st.day); return d[0] === 'Today' ? 'Today' : `${d[0]} ${d[1]} Dec`; };
+const NOW = +(P.get('now') || 10);
+const TODAY = 16;
+const DAYS = [['Tue', 16], ['Wed', 17], ['Thu', 18], ['Fri', 19]];
+const SLOTS = [['8 AM', 8], ['9 AM', 9], ['3 PM', 15], ['4 PM', 16], ['5 PM', 17]];
+const FULL = { 17: ['9 AM'], 19: ['3 PM', '4 PM'] };
+const NOTICE = { clean: 4, free: 1 };   // hours; the paid cleaning needs 4
+const st = { k: null, day: null, time: null, in: null };
+// times still possible on a day (too-soon ones are left out), and the ones that are free
+const open = (n) => SLOTS.filter(([, h]) => n !== TODAY || h >= NOW + NOTICE[st.k]).map(x => x[0]);
+const free = (n) => open(n).filter(t => !(FULL[n] || []).includes(t));
+const days = () => DAYS.filter(([, n]) => free(n).length);
+const pickFirst = () => { const d = days()[0]; st.day = d[1]; st.time = free(d[1])[0]; };
+const dayLabel = () => st.day === TODAY ? 'Today' : `${DAYS.find(x => x[1] === st.day)[0]} ${st.day} Dec`;
 
 $('#stayLine').textContent = `${STAY.building} · ${STAY.bedrooms ? STAY.bedrooms + ' bedroom' + (STAY.bedrooms > 1 ? 's' : '') : 'Studio'} · until ${STAY.until}`;
+$('#setFor').textContent = `A normal set for ${G} guests. Change anything you like.`;
 $('#price').textContent = 'AED ' + PRICE;
 $('h1').textContent = `Need a hand, ${STAY.name}?`;
 
 function drawItems() {
-  $('#items').innerHTML = ITEMS.map(i => { const n = q[i.id] || 0; return `
-    <div class="item"><span class="rt">${i.name}</span>
-      <span class="ctr"><button type="button" data-m="${i.id}" ${n ? '' : 'disabled'} aria-label="Less">−</button>
+  $('#items').innerHTML = ITEMS.map(i => { const n = q[i.id]; return `
+    <div class="item"><span class="rt">${i.name}</span>` + (i.sw
+      ? `<button type="button" class="sw${n ? ' on' : ''}" role="switch" aria-checked="${!!n}" aria-label="${i.name}" data-s="${i.id}"></button></div>`
+      : `<span class="ctr"><button type="button" data-m="${i.id}" ${n ? '' : 'disabled'} aria-label="Less">−</button>
       <span class="${n ? '' : 'z'}">${n}</span>
-      <button type="button" data-p="${i.id}" ${n >= i.max ? 'disabled' : ''} aria-label="More">+</button></span></div>`; }).join('');
+      <button type="button" data-p="${i.id}" ${n >= i.max ? 'disabled' : ''} aria-label="More">+</button></span></div>`); }).join('');
   const n = qCount();
   $('#sDone').disabled = !n;
-  $('#sDone').textContent = n ? 'Done' : 'Choose what you need';
+  $('#sDone').textContent = n ? 'Looks good' : 'Choose what you need';
 }
-const pickedText = () => ITEMS.filter(i => q[i.id]).map(i => i.max === 1 ? i.name.toLowerCase() : `${q[i.id]} ${i.name.toLowerCase()}`).join(', ');
+const pickedText = () => ITEMS.filter(i => q[i.id]).map(i => i.sw ? i.name.toLowerCase() : `${q[i.id]} ${i.name.toLowerCase()}`).join(', ');
+let seen = false;   // the pop-up opens by itself only the first time
 const openSheet = () => { drawItems(); $('#sheetBg').hidden = false; };
 
 function draw() {
@@ -224,20 +255,21 @@ function draw() {
   document.querySelectorAll('.opt').forEach(o => { const on = o.dataset.k === st.k; o.classList.toggle('sel', on); o.setAttribute('aria-checked', on); });
   $('#when').hidden = !st.k;
   if (st.k) {
-    $('#days').innerHTML = DAYS[st.k].map(([a, n]) => `
-      <button type="button" class="day${st.day === n ? ' sel' : ''}" data-d="${n}"><small>${a}</small><b>${n}</b></button>`).join('');
-    const full = st.day ? FULL[st.day] || [] : [];
-    $('#times').innerHTML = SLOTS.map(t => full.includes(t)
-      ? `<button type="button" class="slot full" disabled>${t}</button>`
-      : `<button type="button" class="slot${st.time === t ? ' sel' : ''}" data-t="${t}" ${st.day ? '' : 'disabled'}>${t}</button>`).join('');
+    $('#days').innerHTML = days().map(([a, n]) => `
+      <button type="button" class="day${st.day === n ? ' sel' : ''}" data-d="${n}"><small>${n === TODAY ? 'Today' : a}</small><b>${n}</b></button>`).join('');
+    const ok = free(st.day);
+    $('#times').innerHTML = open(st.day).map(t => ok.includes(t)
+      ? `<button type="button" class="slot${st.time === t ? ' sel' : ''}" data-t="${t}">${t}</button>`
+      : `<button type="button" class="slot full" disabled>${t}</button>`).join('');
+    document.querySelectorAll('[data-in]').forEach(x => { const on = x.dataset.in === st.in; x.classList.toggle('sel', on); x.setAttribute('aria-checked', on); });
+    if (st.in) $('#yn').classList.remove('ask');
   }
   const b = $('#barBtn');
-  const ready = st.k && st.day && st.time;
-  b.disabled = !ready;
+  const ready = st.k && st.in;
+  b.disabled = !st.k;
   b.className = 'btn' + (ready && st.k === 'clean' ? ' ap' : '');
   if (!st.k) b.textContent = 'Choose an option';
-  else if (!st.day) b.textContent = 'Choose a day';
-  else if (!st.time) b.textContent = 'Choose a time';
+  else if (!st.in) b.textContent = 'May we come in?';
   else if (st.k === 'free') b.textContent = 'Book free top-up';
   else b.innerHTML = `Pay AED ${PRICE} with ${AP}`;
 }
@@ -256,27 +288,32 @@ document.addEventListener('click', (e) => {
   const pl = e.target.closest('[data-p]'), mi = e.target.closest('[data-m]');
   if (pl) { q[pl.dataset.p] = (q[pl.dataset.p] || 0) + 1; drawItems(); return; }
   if (mi) { q[mi.dataset.m] = Math.max(0, (q[mi.dataset.m] || 0) - 1); drawItems(); return; }
+  const sw = e.target.closest('[data-s]');
+  if (sw) { q[sw.dataset.s] = q[sw.dataset.s] ? 0 : 1; drawItems(); return; }
+  const a = e.target.closest('[data-in]');
+  if (a) { st.in = a.dataset.in; draw(); return; }
   const k = e.target.closest('[data-k]'), d = e.target.closest('[data-d]'), t = e.target.closest('[data-t]');
-  if (k) { if (st.k !== k.dataset.k) { st.k = k.dataset.k; st.day = null; st.time = null; } }
-  else if (d) { st.day = +d.dataset.d; if ((FULL[st.day] || []).includes(st.time)) st.time = null; }
+  if (k) { if (st.k === k.dataset.k) return; st.k = k.dataset.k; pickFirst(); }
+  else if (d) { st.day = +d.dataset.d; if (!free(st.day).includes(st.time)) st.time = free(st.day)[0]; }
   else if (t) st.time = t.dataset.t;
   else return;
   draw();
-  if (k && st.k === 'free' && !qCount()) { openSheet(); return; }
-  if (k) $('#when').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  if (k && st.k === 'free' && !seen) { seen = true; openSheet(); return; }
+  if (k) $('#when').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
 });
 
 $('#barBtn').onclick = () => {
+  if (!st.in) { $('#yn').classList.add('ask'); $('#yn').scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
   const free = st.k === 'free';
   $('#dIcon').textContent = free ? '🧺' : '✨';
   $('#dTitle').textContent = free ? 'Top-up booked!' : 'Cleaning booked!';
-  $('#dWhen').textContent = `${dayLabel()}, ${st.time}` + (free ? ' · ' + pickedText() : '');
+  $('#dWhen').textContent = `${dayLabel()}, ${st.time}`;
+  $('#dWhat').textContent = (free ? pickedText() + ' · ' : '') + (st.in === 'yes' ? 'We may come in if you are out' : 'You will be there');
   $('#offer').hidden = true; $('#bar').hidden = true; $('#done').hidden = false; scrollTo(0, 0);
 };
-$('#sDone').onclick = () => { $('#sheetBg').hidden = true; draw(); $('#when').scrollIntoView({ behavior: 'smooth', block: 'start' }); };
-$('#sheetBg').onclick = (e) => { if (e.target.id === 'sheetBg') { $('#sheetBg').hidden = true; if (!qCount()) st.k = null; draw(); } };
+$('#sDone').onclick = () => { $('#sheetBg').hidden = true; draw(); $('#when').scrollIntoView({ behavior: 'smooth', block: 'nearest' }); };
+$('#sheetBg').onclick = (e) => { if (e.target.id === 'sheetBg') { $('#sheetBg').hidden = true; if (!qCount()) { st.k = null; seen = false; fill(); } draw(); } };
 $('#dChange').onclick = () => {
-  st.time = null;
   $('#done').hidden = true; $('#offer').hidden = false; $('#bar').hidden = false;
   draw(); $('#times').scrollIntoView({ block: 'center' });
 };
