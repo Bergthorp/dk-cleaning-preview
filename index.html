@@ -269,7 +269,7 @@ function draw() {
   b.disabled = !st.k;
   b.className = 'btn' + (ready && st.k === 'clean' ? ' ap' : '');
   if (!st.k) b.textContent = 'Choose an option';
-  else if (!st.in) b.textContent = 'May we come in?';
+  else if (!st.in) b.textContent = 'One question left';
   else if (st.k === 'free') b.textContent = 'Book free top-up';
   else b.innerHTML = `Pay AED ${PRICE} with ${AP}`;
 }
